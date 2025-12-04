@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Healthcare Hiring UI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- React & ReactDOM (UMD) -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <!-- Babel so we can write JSX directly -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      :root {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: #0f172a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #e5e7eb;
+      }
+
+      .app-root {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .phone-shell {
+        width: 375px;
+        height: 812px;
+        background: #f5f7fa;
+        border-radius: 32px;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .status-bar {
+        height: 20px;
+        font-size: 11px;
+        padding: 4px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        color: #0f172a;
+        background: linear-gradient(90deg, #e5f0ff, #f9fafb);
+      }
+
+      .screen {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .top-bar {
+        height: 48px;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #0d5ba6;
+        color: white;
+      }
+
+      .top-bar-title {
+        font-weight: 600;
+      }
+
+      .top-bar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .avatar-circle {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: #f97316;
+        color: white;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .icon-button {
+        border: none;
+        background: transparent;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      .screen-body {
+        flex: 1;
+        padding: 12px 12px 0;
+        overflow-y: auto;
+      }
+
+      .scroll-body {
+        padding: 12px 12px 16px;
+        overflow-y: auto;
+      }
+
+      /* Cards & sections */
+
+      .card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 16px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+      }
+
+      .card + .card {
+        margin-top: 12px;
+      }
+
+      .card-title {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+
+      .section {
+        margin-top: 16px;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+      }
+
+      .hero-card {
+        background: linear-gradient(135deg, #0d5ba6, #063b6f);
+        color: white;
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+
+      .hero-card h2 {
+        margin-top: 0;
+        margin-bottom: 8px;
+      }
+
+      .hero-card p {
+        margin-top: 0;
+        margin-bottom: 12px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .small-card {
+        text-align: left;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 16px 0;
+      }
+
+      /* Inputs & labels */
+
+      .field-label {
+        font-size: 13px;
+        margin-top: 8px;
+        margin-bottom: 4px;
+        color: #4b5563;
+      }
+
+      .text-input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .text-input:focus {
+        border-color: #0d5ba6;
+        box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.3);
+      }
+
+      /* Buttons */
+
+      .primary-btn {
+        border: none;
+        border-radius: 9999px;
+        padding: 10px 18px;
+        background: #0d5ba6;
+        color: white;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .primary-btn.full {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .outline-btn {
+        border-radius: 9999px;
+        padding: 10px 18px;
+        background: white;
+        border: 1px solid #0d5ba6;
+        color: #0d5ba6;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .outline-btn.full {
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .link-btn {
+        border: none;
+        background: transparent;
+        color: #0d5ba6;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        margin-top: 6px;
+      }
+
+      .link-btn.small {
+        font-size: 12px;
+      }
+
+      /* Wizard */
+
+      .step-label {
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 0;
+        margin-bottom: 8px;
+      }
+
+      .wizard-footer {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .wizard-step-pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e5f0ff;
+        font-size: 12px;
+      }
+
+      /* Bottom tabs */
+
+      .bottom-tabs {
+        height: 60px;
+        border-top: 1px solid #e5e7eb;
+        background: #ffffff;
+        display: flex;
+      }
+
+      .tab-item {
+        flex: 1;
+        border: none;
+        background: transparent;
+        font-size: 11px;
+        color: #6b7280;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        cursor: pointer;
+      }
+
+      .tab-item-active {
+        color: #0d5ba6;
+      }
+
+      .tab-icon {
+        font-size: 16px;
+      }
+
+      .tab-label {
+        font-size: 11px;
+      }
+
+      /* Splash */
+
+      .splash-screen {
+        background: linear-gradient(180deg, #0d5ba6, #063b6f);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .splash-gradient {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        color: white;
+      }
+
+      .splash-logo {
+        font-size: 24px;
+        font-weight: 800;
+        text-align: center;
+        white-space: pre-line;
+      }
+
+      /* Misc */
+
+      .muted {
+        color: #6b7280;
+        font-size: 13px;
+      }
+
+      .vertical-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div
